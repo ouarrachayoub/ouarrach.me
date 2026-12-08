@@ -1364,9 +1364,158 @@
       }
     }
 
+    .pc .p .u {
+      display: block;
+      font: 500 11px 'JetBrains Mono', monospace;
+      color: var(--mu);
+      margin-top: 3px;
+      direction: ltr
+    }
+
     @media(max-width:600px) {
-      #acs {
+      section {
+        padding: 44px 4%
+      }
+
+      .hd {
+        margin-bottom: 26px
+      }
+
+      .hd h2 {
+        font-size: 26px
+      }
+
+      .hd p {
+        font-size: 14px
+      }
+
+      .g,
+      #acs,
+      #num .g {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px
+      }
+
+      #pms {
         grid-template-columns: 1fr
+      }
+
+      .card {
+        padding: 16px;
+        border-radius: 16px
+      }
+
+      .pc .i {
+        width: 44px;
+        height: 44px;
+        border-radius: 12px;
+        font-size: 21px;
+        margin-bottom: 10px
+      }
+
+      .pc h3 {
+        font-size: 16px
+      }
+
+      .pc .p {
+        margin: 6px 0 12px;
+        font-size: 11px
+      }
+
+      .pc .p b {
+        font-size: 20px
+      }
+
+      .pc .btn,
+      .ac .btn {
+        padding: 9px 14px;
+        font-size: 13px
+      }
+
+      .ac {
+        padding: 0
+      }
+
+      .ac h3 {
+        font-size: 14px;
+        margin: 12px 8px 0;
+        min-height: 38px;
+        display: flex;
+        align-items: center;
+        justify-content: center
+      }
+
+      .ac .p {
+        margin: 4px 0 10px
+      }
+
+      .ac .btn {
+        margin-bottom: 14px
+      }
+
+      #acs .ac:last-child {
+        grid-column: 1/-1
+      }
+
+      #acs .ac:last-child .art {
+        aspect-ratio: 21/8
+      }
+
+      .ring {
+        width: 112px;
+        height: 112px;
+        margin-bottom: 10px
+      }
+
+      .ring .num {
+        font-size: 26px
+      }
+
+      .rg h4 {
+        font-size: 13px
+      }
+
+      .rg {
+        padding: 16px 8px
+      }
+
+      .st .card {
+        padding-top: 34px
+      }
+
+      .st .card:before {
+        top: 12px
+      }
+
+      .card h4 {
+        font-size: 15px
+      }
+
+      .card p {
+        font-size: 12.5px;
+        line-height: 1.6
+      }
+
+      .faq .card h4 {
+        font-size: 15px
+      }
+
+      .faq .card p {
+        font-size: 13px
+      }
+
+      .calc {
+        grid-template-columns: 1fr;
+        padding: 18px;
+        gap: 18px
+      }
+
+      .cr b {
+        font-size: 36px
+      }
+
+      .pay h3 {
+        font-size: 19px
       }
     }
   </style>
@@ -1731,7 +1880,7 @@
       document.documentElement.lang = LG[L]; document.documentElement.dir = L ? "ltr" : "rtl";
       document.querySelectorAll("[data-i]").forEach(e => {const v = D[e.dataset.i]; if (v) e.hasAttribute("data-h") ? e.innerHTML = v[L] : e.textContent = v[L]});
       document.querySelectorAll(".lang button").forEach(b => b.classList.toggle("on", +b.dataset.l == L));
-      $("#pcs").innerHTML = HIGH.map(k => {const v = PL[k]; return `<div class="card pc"><div class="i" style="background:${v[1]}">${v[0]}</div><h3>${cap(k)}</h3><div class="p">${t("from")}<b>${Math.min(...v[3])} ${t("per")}</b></div><a class="btn d" onclick="openO('${k}')">${t("order")}</a></div>`}).join("");
+      $("#pcs").innerHTML = HIGH.map(k => {const v = PL[k]; return `<div class="card pc"><div class="i" style="background:${v[1]}">${v[0]}</div><h3>${cap(k)}</h3><div class="p">${t("from")}<b>${Math.min(...v[3])} ${t("unit")}</b><span class="u">/ 1000</span></div><a class="btn d" onclick="openO('${k}')">${t("order")}</a></div>`}).join("");
       $("#acs").innerHTML = AG.map(([k, p]) => `<div class="card pc ac"><div class="art"><svg viewBox="0 0 320 180" aria-hidden="true">${ART[k]()}</svg></div><h3>${t(k)}</h3><div class="p">${t("from")}<b>${p} ${t("unit")}</b></div><a class="btn d" onclick="openO('web','a${k}')">${t("order")}</a></div>`).join("");
       const nmr = `<div class="f">${t("hold")}</div><div class="v">${CFG.holder}</div>`;
       $("#pms").innerHTML = `<div class="card"><h3>CIH Bank</h3>${nmr}<div class="f">${t("rib")}</div><div class="v">${CFG.rib}</div><a class="btn" onclick="cp('${CFG.rib}',this)">${t("copy")}</a></div><div class="card"><h3>CashPlus</h3>${nmr}<a class="btn" href="${wa("CashPlus")}" target="_blank">${t("ask")}</a></div><div class="card"><h3>Wafacash</h3>${nmr}<a class="btn" href="${wa("Wafacash")}" target="_blank">${t("ask")}</a></div>`;
